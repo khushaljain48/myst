@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYST | Berry Soda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mystPink: '#E5ABBA',
+                        mystBerry: '#8C113D',
+                        mystDark: '#590a26',
+                    },
+                    fontFamily: {
+                        sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fallback background color in case Tailwind loads slowly */
+        body {
+            background-color: #E5ABBA;
+        }
+
+        /* Floating animation for the can */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .can-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        /* Glassmorphism card effect */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-mystPink to-mystBerry min-h-screen flex flex-col items-center justify-between text-mystBerry font-sans overflow-x-hidden selection:bg-mystBerry selection:text-mystPink">
+
+    <!-- Navigation / Header -->
+    <!-- Removed 'absolute top-0 left-0' to fix overlapping glitch -->
+    <header class="w-full p-6 flex justify-center z-10 relative">
+        <h1 class="text-4xl md:text-6xl font-black tracking-tighter uppercase drop-shadow-md text-mystBerry">
+            MYST
+        </h1>
+    </header>
+
+    <!-- Main Content -->
+    <!-- Removed 'mt-20' and added 'py-8' for better spacing -->
+    <main class="flex-grow flex flex-col items-center justify-center w-full max-w-4xl px-4 relative z-10 py-8">
+        
+        <!-- Background Decor elements -->
+        <div class="absolute top-0 left-0 w-64 h-64 bg-white opacity-10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-mystBerry opacity-20 rounded-full blur-3xl translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-center w-full">
+            
+            <!-- LEFT COLUMN: Product Image -->
+            <div class="order-1 md:order-1 flex justify-center items-center relative">
+                <!-- Decorative circle behind can -->
+                <div class="absolute w-64 h-64 md:w-80 md:h-80 bg-white/30 rounded-full blur-xl"></div>
+                
+                <!-- PRODUCT IMAGE -->
+                <!-- INSTRUCTIONS: 
+                     1. Rename your image file to 'myst-can.png' (or jpg).
+                     2. Place it in the same folder as this index.html file.
+                     3. Update the src below if your filename is different. 
+                -->
+                <<img src="product.png" class="can">>
+            </div>
+
+            <!-- RIGHT COLUMN: Details & Coming Soon -->
+            <div class="order-2 md:order-2 text-center md:text-left space-y-6">
+                
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-bold leading-tight text-white drop-shadow-sm">
+                        Taste the Myst.<br>
+                        <span class="text-mystBerry">Berry Soda.</span>
+                    </h2>
+                </div>
+
+                <!-- Product Specifications Card -->
+                <div class="glass-panel p-6 rounded-2xl shadow-lg text-left">
+                    <h3 class="text-xl font-bold mb-4 border-b border-mystBerry/20 pb-2">Product Specifications</h3>
+                    
+                    <div class="space-y-3 text-sm md:text-base font-medium">
+                        <p class="flex justify-between">
+                            <span class="opacity-70">SKU Type:</span>
+                            <span class="font-bold">Carbonated Water Based Beverage (Non-Alcoholic)</span>
+                        </p>
+                        <p class="flex justify-between">
+                            <span class="opacity-70">Net Quantity:</span>
+                            <span class="font-bold">250ml</span>
+                        </p>
+                        <p class="flex justify-between">
+                            <span class="opacity-70">Packaging:</span>
+                            <span class="font-bold">Aluminium Can</span>
+                        </p>
+                        <p class="flex flex-col mt-2">
+                            <span class="opacity-70 mb-1">Key Ingredients:</span>
+                            <span class="font-bold leading-snug">Carbonated Water, Sugar, Berry Flavour, Acidity Regulators, Preservatives.</span>
+                        </p>
+                        
+                        <div class="mt-4 pt-3 border-t border-mystBerry/20 flex flex-col gap-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-lg font-bold">MRP:</span>
+                                <span class="text-2xl font-black">₹70.00 <span class="text-xs font-normal opacity-70 block text-right leading-none">(Inclusive of all taxes)</span></span>
+                            </div>
+                            <div class="flex justify-center md:justify-end">
+                                <span class="inline-block px-8 py-3 rounded-2xl bg-mystBerry text-mystPink font-black text-2xl tracking-widest uppercase shadow-xl transform -rotate-2 hover:rotate-0 transition-all duration-300">
+                                    Coming Soon
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Company Details Footer -->
+    <footer class="w-full p-6 text-center text-white/90 text-sm z-10">
+        <div class="glass-panel inline-block px-8 py-4 rounded-xl border-0">
+            <p class="font-bold uppercase tracking-widest text-mystBerry mb-1">Myst Enterprises</p>
+            <p class="font-medium">5, Chinnapillai Lane, Amman Sannathi Street,<br>Madurai, Tamil Nadu, 625001</p>
+        </div>
+    </footer>
+</body>
+</html>
